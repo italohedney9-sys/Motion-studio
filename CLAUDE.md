@@ -38,5 +38,8 @@ optional `films/<name>/score.py` -> `audio.wav`, then `beats.json`.
 - Hits land ON the beat: the impact frame (peak scale, contact, cut) is at the
   beat time, with anticipation before it. Motion that only starts on the beat
   reads as empty on the contact sheet and late to the ear.
+- Shared helpers: `lib/kit.js` (easings, `ring`/`spring`, `beatGrid`, `land` for hits on the beat,
+  `typed`, `mixC`/`hexRGB`, SVG primitives, `txt`/`measure`/`letterX`, `grain`, fonts) and
+  `scripts/synth.py` (numpy instruments + `Mix`). Import these instead of copying them into a film.
 - `films/_smoke` is the harness regression film; keep it passing.
 - Scorecards are kept in `films/<name>/LOOP.md`, one entry per iteration.
