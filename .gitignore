@@ -1,0 +1,8 @@
+node_modules/
+.claude/skills/
+.agents/
+skills-lock.json
+package-lock.json
+films/*/out.mp4
+films/*/audio.norm.wav
+films/*/contact*.png

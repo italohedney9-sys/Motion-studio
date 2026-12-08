@@ -1,0 +1,10 @@
+<!doctype html><html><body style="margin:0;background:#f2efe8"><canvas id=c width=1080 height=1920></canvas>
+<script type=module>
+import { hash, easeOutBack, prog } from '/lib/rand.js';
+window.W=1080; window.H=1920; window.FPS=30; window.DURATION=4;
+const x=c.getContext('2d');
+window.seek=(t)=>{ x.fillStyle='#f2efe8'; x.fillRect(0,0,1080,1920);
+  const b=Math.floor(t*2), p=easeOutBack(prog(t,b/2,0.3));
+  x.fillStyle='#ff4a1c'; x.fillRect(120+hash(7,b)*500, 300+b*170, 300*p, 120);
+  x.fillStyle='#111'; x.font='900 140px sans-serif'; x.fillText('BEAT '+b, 120, 1700); };
+</script></body></html>
