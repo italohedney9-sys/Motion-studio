@@ -2,7 +2,7 @@
 // Every graphic is drawn here from primitives. One accent (cobalt). Every shot is a different technique.
 import {
   hash, clamp, prog, lerp, easeOutCubic, easeInOutCubic, easeOutBack,
-  eOutExpo, eInCubic, ring, spring, beatGrid, rect, ell, line, g, f2, txt, measure, letterX, grain, loadFonts,
+  eOutExpo, eInCubic, land, typed, mixC, ring, spring, beatGrid, rect, ell, line, g, f2, txt, measure, letterX, grain, loadFonts,
 } from '/lib/kit.js';
 
 const W = 1920, H = 1080;
@@ -12,14 +12,9 @@ window.BEATS = [...Array(64)].map((_, i) => B(i)).filter((t) => t < 30);
 await loadFonts();
 
 const INK = '#121316', PAPER = '#F2F0EB', SHEET = '#FBFAF7', ACC = '#2F4BFF', MUTE = '#8B8880', DIM = '#2C2E33', DIM2 = '#D9D6CF', TABLE = '#E4E0D7';
-const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
-const mixC = (a, b, x) => '#' + hex(a).map((v, i) => Math.round(lerp(v, hex(b)[i], clamp(x))).toString(16).padStart(2, '0')).join('');
 const bg = (c) => rect(0, 0, W, H, c);
 const D = (k) => B(k) - 0.24; // a scene opens here so its first hit can land on the downbeat
 const mono = (s, x, y, size, fill, anchor = 'start') => txt(s, x, y, size, { fam: 'Mono', wght: 500, fill, anchor });
-const typed = (t, s, t0, dur) => s.slice(0, Math.floor(clamp((t - t0) / dur) * s.length));
-// land: 0→1 arriving exactly at time `at`, taking `dur` before it
-const land = (t, at, dur = 0.24, f = easeOutCubic) => f(prog(t, at - dur, dur));
 
 // ================================ the marks ================================
 // radial description (for morphing): radius along each angle, unit size
