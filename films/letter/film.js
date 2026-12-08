@@ -153,7 +153,7 @@ const CAPS = [
 function caption(t, fg) {
   let o = '';
   CAPS.forEach(([b0, b1, lines], ci) => {
-    if (t < B(b0) - 0.4 || t > B(b1)) return;
+    if (t < B(b0) - 0.4 || t > B(b1) - 0.2) return;
     lines.forEach((ln, li) => {
       const y = 1668 + li * 78, size = 60;
       o += `<clipPath id="cap${ci}${li}"><rect x="0" y="${y - 64}" width="${W}" height="${82}"/></clipPath><g clip-path="url(#cap${ci}${li})">`;
@@ -161,7 +161,7 @@ function caption(t, fg) {
       ln.split(' ').forEach((w, k) => {
         const idx = li * 4 + k;
         const pin = easeOutCubic(prog(t, B(b0) - 0.3 + idx * 0.03, 0.3));
-        const pout = eInCubic(prog(t, B(b1) - 0.22 + idx * 0.012, 0.2));
+        const pout = eInCubic(prog(t, B(b1) - 0.56 + idx * 0.012, 0.2)); // gone before the next caption rises
         const dy = 90 * (1 - pin) - 90 * pout;
         o += txt(w, x, y + dy, size, { wght: 620, fill: fg });
         x += measure(w, size, 620, 100) + (measure('n n', size, 620, 100) - measure('nn', size, 620, 100));
