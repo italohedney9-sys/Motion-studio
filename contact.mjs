@@ -15,8 +15,17 @@ const bj = path.join(film.dir, 'beats.json');
 let beats;
 if (fs.existsSync(bj)) beats = JSON.parse(fs.readFileSync(bj, 'utf8')).beats;
 else { console.warn('! no beats.json: falling back to every 0.5s (sound sync cannot be judged)'); beats = []; for (let t = 0; t < film.DURATION; t += 0.5) beats.push(t); }
+// Prefer the film's own grid (window.BEATS, fitted to beats.json) so we judge the beats it animates to.
+const filmBeats = await film.page.evaluate(() => window.BEATS || null);
+if (filmBeats && fs.existsSync(bj)) {
+  const measured = JSON.parse(fs.readFileSync(bj, 'utf8')).beats;
+  const res = measured.map((m) => Math.min(...filmBeats.map((g) => Math.abs(g - m)))).sort((a, b) => a - b);
+  console.log(`sync: film grid vs measured beats, median ${(res[res.length >> 1] * 1000).toFixed(0)} ms, 90th pct ${(res[Math.floor(res.length * 0.9)] * 1000).toFixed(0)} ms`);
+}
+if (filmBeats) beats = filmBeats;
 // Snap to frame times so what we judge is what we render.
-beats = [0, ...beats.filter((t) => t > 0.05)].filter((t) => t < film.DURATION).map((t) => Math.round(t * film.FPS) / film.FPS);
+// First frame at or after the beat: that is the frame the viewer sees on the hit.
+beats = [0, ...beats.filter((t) => t > 0.05)].filter((t) => t < film.DURATION).map((t) => Math.ceil(t * film.FPS - 1e-6) / film.FPS);
 
 const shots = [];
 for (const t of beats) shots.push({ t, png: await film.frame(t) });
